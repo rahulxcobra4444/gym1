@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: 'Satoshi', sans-serif;
+
+  --color-text-primary: var(--primary-text);
+  --color-text-secondary: var(--secondary-text);
+  --color-teal: var(--teal-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Light mode: Soft inverted */
+  --background: #FAF9F6;
+  --foreground: #0F172A;
+  
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+
+  --primary: #F59E0B; /* Accent Gold */
+  --primary-foreground: #FFFFFF;
+  
+  --border: #E2E8F0;
+
+  --primary-text: #0F172A;
+  --secondary-text: #475569;
+  --teal-accent: #14B8A6;
+}
+
+.dark {
+  /* Dark mode (default): Deep space-like darkness */
+  --background: #0F172A;
+  --foreground: #F8FAFC;
+  
+  --card: #1E2937;
+  --card-foreground: #F8FAFC;
+
+  --primary: #F59E0B; 
+  --primary-foreground: #0F172A;
+
+  --border: #334155;
+
+  --primary-text: #F8FAFC;
+  --secondary-text: #CBD5E1;
+  --teal-accent: #14B8A6;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Utilities for luxury feel */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+.dark .glass {
+  background: rgba(30, 41, 55, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F59E0B, #FCD34D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }

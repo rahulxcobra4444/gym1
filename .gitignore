@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Next.js specific 
+/ .swc/
+
+#IDE editor files
+.idea/
+.vscode/
+
+# os generated files
+Thumbs.db
+.DS_Store
