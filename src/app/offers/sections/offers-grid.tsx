@@ -30,7 +30,7 @@ const offers: Offer[] = [
     originalPrice: 499,
     discountedPrice: 349,
     period: "/mo forever",
-    savingsLabel: "Save $1,800 / year",
+    savingsLabel: "Save ₹1,800 / year",
     features: [
       "Locked-in rate — never increases",
       "Full Signature membership access",
@@ -50,7 +50,7 @@ const offers: Offer[] = [
     originalPrice: 998,
     discountedPrice: 798,
     period: "/mo combined",
-    savingsLabel: "Save $2,400 / year",
+    savingsLabel: "Save ₹2,400 / year",
     features: [
       "20% off for both members",
       "Shared recovery session / month",
@@ -70,7 +70,7 @@ const offers: Offer[] = [
     originalPrice: 1800,
     discountedPrice: 1299,
     period: "for 3 months",
-    savingsLabel: "Save $501 upfront",
+    savingsLabel: "Save ₹501 upfront",
     features: [
       "3-month Signature membership",
       "Unlimited Recovery Protocol sessions",
@@ -169,11 +169,11 @@ export function OffersGrid() {
               <div className="mb-5">
                 {offer.originalPrice && (
                   <span className="text-sm text-text-secondary line-through mr-2">
-                    ${offer.originalPrice}
+                    ₹{offer.originalPrice}
                   </span>
                 )}
                 <span className="font-heading font-black text-3xl text-primary tracking-tight">
-                  ${offer.discountedPrice}
+                  ₹{offer.discountedPrice}
                 </span>
                 <span className="text-text-secondary text-sm ml-1">{offer.period}</span>
                 {offer.savingsLabel && (

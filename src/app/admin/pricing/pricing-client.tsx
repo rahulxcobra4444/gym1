@@ -62,9 +62,9 @@ export function PricingClient({ initial }: { initial: Plan[] }) {
             <h3 className="font-heading text-xl font-bold text-text-primary mb-1">{plan.name}</h3>
             <p className="text-text-secondary text-sm mb-4">{plan.description}</p>
             <div className="flex items-end gap-1 mb-4">
-              <span className="text-4xl font-heading font-black text-text-primary">${plan.monthly}</span>
+              <span className="text-4xl font-heading font-black text-text-primary">₹{plan.monthly}</span>
               <span className="text-text-secondary text-sm mb-1">/mo</span>
-              <span className="text-text-secondary text-xs mb-1 ml-2">(${plan.annual}/mo annual)</span>
+              <span className="text-text-secondary text-xs mb-1 ml-2">(₹{plan.annual}/mo annual)</span>
             </div>
             <ul className="space-y-1.5 flex-1 mb-5">
               {plan.features.map((f, i) => (

@@ -27,7 +27,7 @@ export default async function AdminDashboard() {
       href: "/admin/pricing",
       color: "text-teal-400",
       bg: "bg-teal-400/10",
-      sub: `From $${lowestPrice}/mo`,
+      sub: `From ₹${lowestPrice}/mo`,
     },
     {
       label: "Approved Reviews",

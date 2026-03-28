@@ -64,7 +64,7 @@ export function MembershipsClient({ plans }: { plans: Plan[] }) {
 
               <div className="mb-8 flex items-end gap-1">
                 <span className="text-5xl font-heading font-black text-text-primary tracking-tighter">
-                  ${isAnnual ? plan.annual : plan.monthly}
+                  ₹{isAnnual ? plan.annual : plan.monthly}
                 </span>
                 <span className="text-text-secondary font-medium mb-1">/mo</span>
               </div>

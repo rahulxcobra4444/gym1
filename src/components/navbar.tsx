@@ -12,6 +12,7 @@ const LINKS = [
   { name: "Facilities", href: "#facilities" },
   { name: "Trainers", href: "#trainers" },
   { name: "Membership", href: "#membership" },
+  { name: "Offers", href: "/offers" },
 ]
 
 export function Navbar() {
