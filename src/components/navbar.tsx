@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X } from "lucide-react"
+import { Menu, X, ArrowLeft } from "lucide-react"
 import { ThemeToggle } from "./theme-toggle"
 
 const LINKS = [
@@ -11,11 +12,14 @@ const LINKS = [
   { name: "Facilities", href: "#facilities" },
   { name: "Trainers", href: "#trainers" },
   { name: "Membership", href: "#membership" },
+  { name: "Offers", href: "/offers" },
 ]
 
 export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const pathname = usePathname()
+  const isHome = pathname === "/"
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -33,15 +37,26 @@ export function Navbar() {
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-3 h-3 bg-primary rounded-full shadow-[0_0_12px_rgba(245,158,11,0.8)] group-hover:scale-110 transition-transform" />
-            <span className="font-heading font-bold text-2xl tracking-[3px] uppercase text-text-primary">
-              AETHER
-            </span>
-          </Link>
+          <div className="flex items-center gap-4">
+            {!isHome && (
+              <Link
+                href="/"
+                className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Home
+              </Link>
+            )}
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="w-3 h-3 bg-primary rounded-full shadow-[0_0_12px_rgba(245,158,11,0.8)] group-hover:scale-110 transition-transform" />
+              <span className="font-heading font-bold text-2xl tracking-[3px] uppercase text-text-primary">
+                AETHER
+              </span>
+            </Link>
+          </div>
 
           <nav className="hidden md:flex items-center gap-8">
-            {LINKS.map((link) => (
+            {isHome && LINKS.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
@@ -54,6 +69,12 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center gap-4">
             <ThemeToggle />
+            <Link
+              href="/admin"
+              className="text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+            >
+              Admin
+            </Link>
             <Link
               href="#contact"
               className="text-sm font-medium px-4 py-2 rounded-full border border-border hover:border-primary hover:text-primary transition-colors text-text-primary"
