@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { Plus, Pencil, Trash2, X, Check } from "lucide-react"
+import { Plus, Pencil, Trash2, X, Check, Crown, Users, Zap, Building2, Sparkles } from "lucide-react"
 import { saveOffer, deleteOffer, type Offer } from "../actions"
 import { useToast } from "@/hooks/use-toast"
 import { ToastList } from "@/components/toast-list"
@@ -14,6 +14,35 @@ const empty: Offer = {
   expiresAt: null,
   active: true,
 }
+
+type Template = { icon: React.ReactNode; title: string; description: string; badge: string }
+
+const TEMPLATES: Template[] = [
+  {
+    icon: <Crown className="w-5 h-5" />,
+    title: "Founders Rate",
+    description: "Lock in a lifetime discount, reserved for AETHER's original fifty. Full Signature access, founders-only lounge & events, priority booking for all classes.",
+    badge: "Limited — 50 Spots",
+  },
+  {
+    icon: <Users className="w-5 h-5" />,
+    title: "Couple's Sanctuary",
+    description: "Train together, transform together — 20% off for both partners. Includes shared recovery session, couples performance assessment, and dual locker assignment.",
+    badge: "Best Value",
+  },
+  {
+    icon: <Zap className="w-5 h-5" />,
+    title: "Peak Performance Bundle",
+    description: "3 months of Signature access fused with our full Recovery Protocol. Includes VO2 Max testing, bespoke nutrition plan, and 1-on-1 onboarding with a coach.",
+    badge: "New",
+  },
+  {
+    icon: <Building2 className="w-5 h-5" />,
+    title: "Corporate Wellness",
+    description: "Exclusive rates and dedicated services for executive teams of 5+. Up to 30% off standard rates with a dedicated corporate liaison and monthly performance reports.",
+    badge: "Executive",
+  },
+]
 
 export function DashboardOffersClient({ initial }: { initial: Offer[] }) {
   const [offers, setOffers] = useState(initial)
@@ -134,7 +163,7 @@ export function DashboardOffersClient({ initial }: { initial: Offer[] }) {
           onClick={close}
         >
           <div
-            className="bg-[#1E2937] border border-white/10 rounded-3xl w-full max-w-lg p-7 shadow-2xl"
+            className="bg-[#1E2937] border border-white/10 rounded-3xl w-full max-w-lg p-7 shadow-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-6">
@@ -145,6 +174,35 @@ export function DashboardOffersClient({ initial }: { initial: Offer[] }) {
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {/* Templates — only shown for new offers */}
+            {!editing.id && (
+              <div className="mb-6">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" /> Start from a template
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {TEMPLATES.map((t) => (
+                    <button
+                      key={t.title}
+                      type="button"
+                      onClick={() => setEditing({ ...editing, title: t.title, description: t.description, badge: t.badge })}
+                      className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition-all duration-200 group ${
+                        editing.title === t.title
+                          ? "border-[#F59E0B]/60 bg-[#F59E0B]/10 text-[#F59E0B]"
+                          : "border-white/8 bg-white/3 text-slate-400 hover:border-white/15 hover:text-slate-200"
+                      }`}
+                    >
+                      <span className={`shrink-0 ${editing.title === t.title ? "text-[#F59E0B]" : "text-slate-500 group-hover:text-slate-300"}`}>
+                        {t.icon}
+                      </span>
+                      <span className="text-xs font-semibold leading-tight">{t.title}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 h-px bg-white/5" />
+              </div>
+            )}
 
             <div className="space-y-4">
               <Field label="Title">
