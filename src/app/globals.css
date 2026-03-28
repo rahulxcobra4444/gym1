@@ -71,6 +71,22 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Dashboard dark input (used in /dashboard pages) */
+.dash-input {
+  width: 100%;
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #F8FAFC;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.dash-input:focus {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
 .input {
   width: 100%;
   background: var(--background);

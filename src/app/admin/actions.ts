@@ -48,6 +48,13 @@ export type Review = {
   approved: boolean
 }
 
+// ── Revalidation helper ───────────────────────────────────────────────────────
+
+function revalidateAll(extra: string[] = []) {
+  const paths = ["/", "/offers", "/admin/offers", "/dashboard/offers", ...extra]
+  paths.forEach((p) => revalidatePath(p))
+}
+
 // ── Offers ───────────────────────────────────────────────────────────────────
 
 export async function getOffers(): Promise<Offer[]> {
@@ -63,15 +70,13 @@ export async function saveOffer(offer: Offer): Promise<void> {
     offers.push({ ...offer, id: Date.now().toString() })
   }
   await writeJson("offers.json", offers)
-  revalidatePath("/")
-  revalidatePath("/admin/offers")
+  revalidateAll()
 }
 
 export async function deleteOffer(id: string): Promise<void> {
   const offers = await getOffers()
   await writeJson("offers.json", offers.filter((o) => o.id !== id))
-  revalidatePath("/")
-  revalidatePath("/admin/offers")
+  revalidateAll()
 }
 
 // ── Pricing ──────────────────────────────────────────────────────────────────
@@ -89,6 +94,7 @@ export async function savePlan(plan: Plan): Promise<void> {
   await writeJson("pricing.json", plans)
   revalidatePath("/")
   revalidatePath("/admin/pricing")
+  revalidatePath("/dashboard/pricing")
 }
 
 // ── Reviews ──────────────────────────────────────────────────────────────────
@@ -108,6 +114,7 @@ export async function saveReview(review: Review): Promise<void> {
   await writeJson("reviews.json", reviews)
   revalidatePath("/")
   revalidatePath("/admin/reviews")
+  revalidatePath("/dashboard/reviews")
 }
 
 export async function deleteReview(id: string): Promise<void> {
@@ -115,4 +122,5 @@ export async function deleteReview(id: string): Promise<void> {
   await writeJson("reviews.json", reviews.filter((r) => r.id !== id))
   revalidatePath("/")
   revalidatePath("/admin/reviews")
+  revalidatePath("/dashboard/reviews")
 }
