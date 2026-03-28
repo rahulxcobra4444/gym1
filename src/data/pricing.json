@@ -3,21 +3,22 @@
     "id": "starter",
     "name": "Starter",
     "description": "Access to training zones and basic group classes.",
-    "monthly": 299,
+    "monthly": 9999,
     "annual": 249,
     "popular": false,
     "features": [
       "Access to main facility",
       "2 Group classes / week",
       "Locker room access",
-      "Basic towel service"
+      "Basic towel service",
+      "ayush ko dabao"
     ]
   },
   {
     "id": "signature",
     "name": "Signature",
     "description": "Full access to facility, recovery lounge, and unlimited classes.",
-    "monthly": 499,
+    "monthly": 8888888,
     "annual": 399,
     "popular": true,
     "features": [
@@ -25,14 +26,15 @@
       "Recovery Lounge access",
       "1x Personal Training / month",
       "Infrared Sauna access",
-      "Nutrition consultation"
+      "Nutrition consultation",
+      "prateek ka dabao"
     ]
   },
   {
     "id": "legacy",
     "name": "Legacy",
     "description": "The ultimate AETHER experience. VIP treatment and guaranteed access.",
-    "monthly": 899,
+    "monthly": 77777777777777,
     "annual": 749,
     "popular": false,
     "features": [
