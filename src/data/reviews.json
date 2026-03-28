@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "quote": "AETHER isn't just a place to train; it's an ecosystem for human optimization. The attention to detail is staggering.",
+    "name": "James L.",
+    "title": "CEO • Completed Ironman",
+    "img": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=2574&auto=format&fit=crop",
+    "rating": 5,
+    "approved": true
+  },
+  {
+    "id": "2",
+    "quote": "The recovery protocol here transformed my career. The infrared saunas and expert staff are unmatched in New York.",
+    "name": "Samantha V.",
+    "title": "Professional Athlete",
+    "img": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2696&auto=format&fit=crop",
+    "rating": 5,
+    "approved": true
+  },
+  {
+    "id": "3",
+    "quote": "I've belonged to luxury clubs worldwide. Nothing compares to the sanctuary that AETHER has created.",
+    "name": "Marcus R.",
+    "title": "Venture Capitalist",
+    "img": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=2574&auto=format&fit=crop",
+    "rating": 5,
+    "approved": true
+  }
+]

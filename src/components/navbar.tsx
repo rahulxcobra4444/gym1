@@ -55,6 +55,12 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-4">
             <ThemeToggle />
             <Link
+              href="/admin"
+              className="text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+            >
+              Admin
+            </Link>
+            <Link
               href="#contact"
               className="text-sm font-medium px-4 py-2 rounded-full border border-border hover:border-primary hover:text-primary transition-colors text-text-primary"
             >

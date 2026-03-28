@@ -1,0 +1,46 @@
+[
+  {
+    "id": "starter",
+    "name": "Starter",
+    "description": "Access to training zones and basic group classes.",
+    "monthly": 299,
+    "annual": 249,
+    "popular": false,
+    "features": [
+      "Access to main facility",
+      "2 Group classes / week",
+      "Locker room access",
+      "Basic towel service"
+    ]
+  },
+  {
+    "id": "signature",
+    "name": "Signature",
+    "description": "Full access to facility, recovery lounge, and unlimited classes.",
+    "monthly": 499,
+    "annual": 399,
+    "popular": true,
+    "features": [
+      "Unlimited group classes",
+      "Recovery Lounge access",
+      "1x Personal Training / month",
+      "Infrared Sauna access",
+      "Nutrition consultation"
+    ]
+  },
+  {
+    "id": "legacy",
+    "name": "Legacy",
+    "description": "The ultimate AETHER experience. VIP treatment and guaranteed access.",
+    "monthly": 899,
+    "annual": 749,
+    "popular": false,
+    "features": [
+      "Dedicated personal locker",
+      "Unlimited Personal Training",
+      "Priority class booking",
+      "Full Recovery Protocol",
+      "Monthly VO2 Max testing"
+    ]
+  }
+]

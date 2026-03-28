@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "title": "Summer Kickoff",
+    "description": "Get 3 months for the price of 2 on any Signature or Legacy plan.",
+    "badge": "Limited Time",
+    "expiresAt": "2026-06-30",
+    "active": true
+  },
+  {
+    "id": "2",
+    "title": "Refer a Friend",
+    "description": "Refer a friend and both of you get one free personal training session.",
+    "badge": "Ongoing",
+    "expiresAt": null,
+    "active": true
+  }
+]
